@@ -1,0 +1,87 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### 환경 설정 및 보안 ###
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+application-dev.yml
+application-dev.properties
+application-prod.yml
+application-prod.properties
+*.key
+*.pem
+*.p12
+*.jks
+secrets/
+
+### 데이터베이스 ###
+*.db
+*.h2.db
+*.sql
+*.dump
+
+### 로그 파일 ###
+*.log
+logs/
+log/
+*.log.*
+
+### OS 관련 파일 ###
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+# Linux
+*~
+
+### 임시 파일 및 기타 ###
+*.tmp
+*.bak
+*.swp
+*~.nib
+*.old
+# 테스트 커버리지
+.jacoco/
+jacoco.exec
