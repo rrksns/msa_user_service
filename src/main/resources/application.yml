@@ -11,3 +11,6 @@ spring:
     hibernate:
       ddl-auto:  update
     show-sql: true
+client:
+  point-service:
+    url: http://localhost:8082

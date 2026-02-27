@@ -1,6 +1,8 @@
 package com.example.userservice.service;
 
+import com.example.userservice.client.PointClient;
 import com.example.userservice.domain.User;
+import com.example.userservice.dto.AddActivityScoreRequestDto;
 import com.example.userservice.dto.SignUpRequestDto;
 import com.example.userservice.domain.UserRepository;
 import com.example.userservice.dto.UserResponseDto;
@@ -13,18 +15,29 @@ import java.util.stream.Collectors;
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final PointClient pointClient;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(
+            UserRepository userRepository,
+            PointClient pointClient
+    ) {
         this.userRepository = userRepository;
+        this.pointClient = pointClient;
     }
 
     @Transactional
     public void signUp(SignUpRequestDto signUpRequestDto){
         User user = new User(
-            signUpRequestDto.getEmail(), signUpRequestDto.getName(), signUpRequestDto.getPassword()
+            signUpRequestDto.getEmail()
+            , signUpRequestDto.getName()
+            , signUpRequestDto.getPassword()
         );
 
-        this.userRepository.save(user);
+        User savedUser = this.userRepository.save(user);
+
+        //회원가입하면 포인트 1000점 적립
+        pointClient.addPoints(savedUser.getUserId(), 1000);
+
     }
 
     public UserResponseDto getUser(Long id){
@@ -45,5 +58,17 @@ public class UserService {
                 user.getEmail(),
                 user.getName()
         )).collect(Collectors.toList());
+    }
+
+    @Transactional
+    public void addActivityScore(
+            AddActivityScoreRequestDto addActivityScoreRequestDto
+    ){
+        User user = userRepository.findById(addActivityScoreRequestDto.getUserId())
+                .orElseThrow(()-> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
+
+        user.addActivityScore(addActivityScoreRequestDto.getScore());
+
+        userRepository.save(user);
     }
 }
